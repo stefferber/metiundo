@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+ha_config/
+ha_config_2026/
+.venv315/
+.venv314/
+.mypy_cache/
+.ruff_cache/
+
+# private, never commit
+prompt.md
+docs/

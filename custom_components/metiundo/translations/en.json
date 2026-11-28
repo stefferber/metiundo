@@ -1,0 +1,45 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "metiundo account",
+        "description": "Log in with the email and password of your metiundo account.",
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
+      },
+      "history": {
+        "title": "Import history",
+        "description": "These meters were found:\n{meters}\n\nReadings from the selected date on are imported as long-term statistics for the Energy dashboard.",
+        "data": {
+          "history_start": "Import history from"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate metiundo",
+        "description": "The password for {email} is no longer valid. Please enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid email or password.",
+      "cannot_connect": "Failed to connect to the metiundo API.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This metiundo account is already configured.",
+      "no_meters": "The metiundo account has no accessible electricity meters.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "consumption": { "name": "Energy consumption (1.8.0)" },
+      "production": { "name": "Energy production (2.8.0)" },
+      "last_reading": { "name": "Last reading" }
+    }
+  }
+}
