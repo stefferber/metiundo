@@ -7,6 +7,8 @@ Home Assistant, including the Energy dashboard.
 > Community project, not affiliated with or endorsed by metiundo.
 > Requires Home Assistant 2025.2 or newer.
 
+![Energy dashboard with a metiundo meter (grid consumption and return to grid) and a balcony solar system](https://raw.githubusercontent.com/stefferber/metiundo/main/docs/images/energy-dashboard.png)
+
 ## Features
 
 - Login with your metiundo account (email + password), token refresh handled automatically

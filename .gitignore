@@ -12,6 +12,6 @@ ha_config_2026/
 
 # private, never commit
 prompt.md
-docs/
+docs/metiundo-issue-delivery-delay.md
 .DS_Store
 tests/issue-*/
