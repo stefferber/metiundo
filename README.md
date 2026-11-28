@@ -11,7 +11,7 @@ Home Assistant, including the Energy dashboard.
 
 - Login with your metiundo account (email + password), token refresh handled automatically
 - One device per electricity meter the account can access (new meters show up automatically)
-- Sensors per meter (kWh, `total_increasing`):
+- Sensors per meter (kWh, latest meter reading):
   - **Energy consumption (1.8.0)** – grid import / consumption register
   - **Energy production (2.8.0)** – export / production register
   - **Last reading** – timestamp of the newest reading (diagnostic)
@@ -31,11 +31,19 @@ Manual install: copy `custom_components/metiundo` into `<config>/custom_componen
 
 ## Energy dashboard
 
-Under *Settings → Dashboards → Energy*, use the **statistics** named
-`metiundo <meter> … consumption (1.8.0)` / `… production (2.8.0)`
-(statistic ids `metiundo:<meter_number>_consumption` / `_production`).
-They contain the full history from the chosen start date, with every kWh in the hour it was
-measured.
+The integration creates two kinds of data per meter:
+
+| | Sensors (entities) | Long-term statistics |
+| --- | --- | --- |
+| Shown on the device page | yes | **no** (statistics are not entities) |
+| Content | latest meter reading | hourly values from the chosen start date |
+| Where to find | *Settings → Devices & services → metiundo* | *Developer tools → Statistics*, search "metiundo" |
+| Name / id | `sensor.<meter>_energy_consumption_1_8_0` | `metiundo:<meter_number>_consumption` / `_production` |
+
+In the Energy dashboard (*Settings → Dashboards → Energy*), always pick the **statistics**:
+in the selection list they are called `metiundo <meter> … consumption (1.8.0)` /
+`… production (2.8.0)` and show "metiundo" as their source. They contain the full history,
+with every kWh in the hour it was measured.
 
 The sensor entities only show the latest meter reading. They have no `state_class` on purpose:
 metiundo delivers readings 1–6 hours late, so statistics built from those states would put
@@ -74,3 +82,11 @@ which is never committed.
 
 API rate limits: `/meteringpoints` 20 requests / 15 min per user;
 `/readings` 100 requests / 15 min per meter.
+
+## Credits
+
+The integration icon is [`mdi:meter-electric`](https://pictogrammers.com/library/mdi/icon/meter-electric/)
+from Material Design Icons by Pictogrammers (coloured in metiundo blue `#3B1BBF` and green `#AEF236`),
+licensed under
+[Apache-2.0](https://github.com/Templarian/MaterialDesign/blob/master/LICENSE).
+Home Assistant 2026.x shows it from `custom_components/metiundo/brand/`.

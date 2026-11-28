@@ -13,3 +13,5 @@ ha_config_2026/
 # private, never commit
 prompt.md
 docs/
+.DS_Store
+tests/issue-*/
